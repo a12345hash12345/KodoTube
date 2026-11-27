@@ -1,0 +1,29 @@
+name: Build KodoTube APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Build Stmobile Debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleStmobileDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: kodotube-apk
+          path: smarttubetv/build/outputs/apk/stmobile/debug/*.apk
