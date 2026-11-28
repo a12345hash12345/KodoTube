@@ -26,4 +26,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: kodotube-apk
-          path: smarttubetv/build/outputs/apk/stmobile/debug/*.apk
+          path: "**/*universal*.apk"

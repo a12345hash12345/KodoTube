@@ -5,7 +5,6 @@ name: Build release
 # draft stays a manual step, and publishing is what starts the VirusTotal scan.
 #
 # The attestation lets anyone check that an APK was built here, from the tagged source:
-#   gh attestation verify NewTube_<version>_arm64-v8a.apk -R aleixrodriala/newtube
 #
 # The signing key only exists in the `release` environment's secrets, which only `main` and
 # `v*` tags can use: RELEASE_KEYSTORE_BASE64 (the .jks file, base64), RELEASE_KEYSTORE_PASSWORD,
