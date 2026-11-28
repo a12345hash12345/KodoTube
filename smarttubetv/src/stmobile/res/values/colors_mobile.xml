@@ -7,7 +7,7 @@
     <color name="mobile_color_primary_dark">#CC0000</color>
     <!-- Cast: the only place the app tints an icon to show a live connection. Was the stock
          Material pink (#FF4081) inherited from the theme's colorAccent, which leaked into
-         every checkbox, radio, caret and untinted spinner - see Theme.NewTube. -->
+         every checkbox, radio, caret and untinted spinner - see Theme.KodoTube. -->
     <color name="mobile_color_cast_active">#065FD4</color>
     <color name="mobile_color_background">#FFFFFF</color>
     <color name="mobile_color_surface">#FFFFFF</color>
@@ -66,7 +66,7 @@
     <color name="dialog_proxy_hint_color">#8A000000</color>
 
     <!-- NEWTUBE(theme): Settings > General > Pure black (issues #73, #74), on the dark side only
-         (ThemeOverlay.NewTube.PureBlack). The page goes black; what is raised above it keeps a
+         (ThemeOverlay.KodoTube.PureBlack). The page goes black; what is raised above it keeps a
          lift - sheets, dialogs and cards one step off black instead of YouTube's grey - so a
          sheet still has an edge against the black page and the scrim. See
          docs/settings/PURE-BLACK.md. -->

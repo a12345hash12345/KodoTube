@@ -47,7 +47,7 @@
             android:layout_height="0dp"
             android:background="@android:color/black"
             android:clipChildren="false"
-            android:theme="@style/ThemeOverlay.NewTube.PlayerChrome"
+            android:theme="@style/ThemeOverlay.KodoTube.PlayerChrome"
             tools:ignore="Suspicious0dp">
 
             <!-- surface_type=none: the video renders on a code-managed TextureView with a

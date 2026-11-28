@@ -23,7 +23,7 @@
       applied as a night-mode override when each screen is created (MotherActivity) - the player
       stays dark in both, like YouTube's: its chrome uses the fixed mobile_player_* colours.
     -->
-    <style name="Theme.NewTube" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.KodoTube" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/mobile_color_primary</item>
         <item name="colorPrimaryDark">@color/mobile_color_primary_dark</item>
         <!-- Selection controls (checkbox, radio, switch, text caret) and any untinted
@@ -35,7 +35,7 @@
         <item name="colorAccent">@color/mobile_color_on_surface</item>
         <item name="colorSecondary">@color/mobile_color_on_surface</item>
         <item name="colorControlActivated">@color/mobile_color_on_surface</item>
-        <!-- NEWTUBE(theme): the page colours (attrs_mobile.xml). ThemeOverlay.NewTube.PureBlack
+        <!-- NEWTUBE(theme): the page colours (attrs_mobile.xml). ThemeOverlay.KodoTube.PureBlack
              replaces them on the dark side; everything below reads them through the attributes. -->
         <item name="newtubePureBlack">false</item>
         <item name="newtubeColorBackground">@color/mobile_color_background</item>
@@ -78,26 +78,26 @@
              to the frame: a pale band between the sheet and the display edge. Style the
              frame properly instead - Material paints it itself, on every layout, so a
              background assigned in code never sticks. -->
-        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.NewTube.BottomSheetDialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.KodoTube.BottomSheetDialog</item>
         <item name="android:windowAnimationStyle">@style/BrowseWindowAnimation</item>
         <!-- NEWTUBE(buttons): sentence case everywhere. Material's default button text is
              ALL CAPS with 0.09em tracking ("SIGN IN", "TRY AGAIN", "CONTINUE WITH GOOGLE") and
              TabLayout reads the same attribute (channel tabs "NEW HERE? TRY THESE!"), next to
              the app's own sentence-case pills ("Play all", "Subscribe"). Changing the text
              appearance - not materialButtonStyle - keeps every button's own shape/colour. -->
-        <item name="textAppearanceButton">@style/TextAppearance.NewTube.Button</item>
+        <item name="textAppearanceButton">@style/TextAppearance.KodoTube.Button</item>
         <!-- NEWTUBE(snackbar): the action on the Snackbar (light on the dark theme, dark on the
              light one) in the app's ink, not red - "Sign in" / "Undo" / "View" are choices,
              not alarms. -->
-        <item name="snackbarButtonStyle">@style/Widget.NewTube.Snackbar.Action</item>
+        <item name="snackbarButtonStyle">@style/Widget.KodoTube.Snackbar.Action</item>
     </style>
 
-    <style name="Widget.NewTube.Snackbar.Action" parent="Widget.MaterialComponents.Button.TextButton.Snackbar">
+    <style name="Widget.KodoTube.Snackbar.Action" parent="Widget.MaterialComponents.Button.TextButton.Snackbar">
         <item name="android:textColor">@color/mobile_color_background</item>
         <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
-    <style name="TextAppearance.NewTube.Button" parent="TextAppearance.MaterialComponents.Button">
+    <style name="TextAppearance.KodoTube.Button" parent="TextAppearance.MaterialComponents.Button">
         <item name="android:textAllCaps">false</item>
         <item name="android:letterSpacing">0</item>
     </style>
@@ -110,7 +110,7 @@
       the feed/page error actions ("Sign in", "Try again"), sign-in and add-device. The visible
       pill is 40dp tall; the 4dp insets keep the touch target at 48dp.
     -->
-    <style name="Widget.NewTube.Button.Pill" parent="Widget.MaterialComponents.Button">
+    <style name="Widget.KodoTube.Button.Pill" parent="Widget.MaterialComponents.Button">
         <item name="android:textColor">@color/mobile_color_on_inverse_surface</item>
         <item name="backgroundTint">@color/mobile_color_inverse_surface</item>
         <item name="rippleColor">@color/mobile_color_inverse_ripple</item>
@@ -136,7 +136,7 @@
       goes #000000; sheets, dialogs and cards stay one step off black (#121212) so they keep an
       edge. The light side never gets it. Only the attributes of attrs_mobile.xml change.
     -->
-    <style name="ThemeOverlay.NewTube.PureBlack" parent="">
+    <style name="ThemeOverlay.KodoTube.PureBlack" parent="">
         <item name="newtubePureBlack">true</item>
         <item name="newtubeColorBackground">@color/mobile_pure_black_background</item>
         <item name="newtubeColorNavigationBar">@color/mobile_pure_black_background</item>
@@ -147,8 +147,8 @@
         <item name="newtubeColorCommentParent">@color/mobile_pure_black_surface</item>
     </style>
 
-    <style name="ThemeOverlay.NewTube.BottomSheetDialog" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
-        <item name="bottomSheetStyle">@style/Widget.NewTube.BottomSheet</item>
+    <style name="ThemeOverlay.KodoTube.BottomSheetDialog" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.KodoTube.BottomSheet</item>
         <!-- ElevationOverlayProvider reads this off the THEME, not off the widget style.
              Left on, the sheet's 16dp elevation blended 14.75% white into colorSurface -
              #1E1E1E came out as exactly #3F3F3F, which is the pale band that showed under
@@ -161,9 +161,9 @@
       16dp corners as bg_mobile_sheet, so the frame and the content it wraps line up exactly and
       the colour runs under the gesture bar to the display edge.
     -->
-    <style name="Widget.NewTube.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
+    <style name="Widget.KodoTube.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
         <item name="backgroundTint">?attr/newtubeColorSurface</item>
-        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.NewTube.BottomSheet</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.KodoTube.BottomSheet</item>
         <!-- NEWTUBE(sheet-landscape): MaterialComponents squares an EXPANDED sheet's corners
              (Material3 turns this off), so every sheet that opened fully - the gear and its More
              level - had square corners and the pickers that opened at their peek round ones.
@@ -171,7 +171,7 @@
         <item name="shouldRemoveExpandedCorners">false</item>
     </style>
 
-    <style name="ShapeAppearance.NewTube.BottomSheet" parent="">
+    <style name="ShapeAppearance.KodoTube.BottomSheet" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSizeTopLeft">16dp</item>
         <item name="cornerSizeTopRight">16dp</item>
@@ -230,7 +230,7 @@
       This is window translucency, not a translucent status bar. Runtime system-bar handling still
       chooses normal fitted bars in portrait and immersive video in landscape.
     -->
-    <style name="Theme.NewTube.Player" parent="Theme.NewTube">
+    <style name="Theme.KodoTube.Player" parent="Theme.KodoTube">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">false</item>
@@ -241,12 +241,12 @@
         <item name="android:navigationBarColor">?attr/newtubeColorNavigationBar</item>
         <!-- NEWTUBE(theme): the status bar sits over the black video band in both themes
              (applySystemBarsForOrientation), so its icons stay light; so do those of the sheets
-             opened over the video. The navigation bar follows the page (Theme.NewTube). -->
+             opened over the video. The navigation bar follows the page (Theme.KodoTube). -->
         <item name="android:windowLightStatusBar">false</item>
-        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.NewTube.BottomSheetDialog.Player</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.KodoTube.BottomSheetDialog.Player</item>
     </style>
 
-    <style name="ThemeOverlay.NewTube.BottomSheetDialog.Player">
+    <style name="ThemeOverlay.KodoTube.BottomSheetDialog.Player">
         <item name="android:windowLightStatusBar">false</item>
     </style>
 
@@ -254,7 +254,7 @@
          ripples and default control colours over the video are the dark theme's in both themes.
          values-night/ redefines it empty: there the whole app is already dark, and the player
          stays exactly as it was. -->
-    <style name="ThemeOverlay.NewTube.PlayerChrome" parent="ThemeOverlay.MaterialComponents.Dark" />
+    <style name="ThemeOverlay.KodoTube.PlayerChrome" parent="ThemeOverlay.MaterialComponents.Dark" />
 
     <!--
       Translucent theme for MobileAppDialogActivity (context menus, player option pickers,
@@ -271,7 +271,7 @@
         * The activity draws its own scrim + bottom sheet (or an opaque full-screen surface),
           so backgroundDimEnabled is left off and window animations are handled per-mode in code.
     -->
-    <style name="Theme.NewTube.Dialog" parent="Theme.NewTube">
+    <style name="Theme.KodoTube.Dialog" parent="Theme.KodoTube">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">false</item>
@@ -436,7 +436,7 @@
          inset). It slides in and out with the keyboard's own animation. No dim: like YouTube's,
          the comments stay readable above it (and on the emulator a dim came and went as the
          keyboard moved the window). A tap outside still closes it. -->
-    <style name="MobileCommentComposer" parent="Theme.NewTube">
+    <style name="MobileCommentComposer" parent="Theme.KodoTube">
         <item name="android:windowIsFloating">true</item>
         <item name="windowNoTitle">true</item>
         <item name="android:windowNoTitle">true</item>

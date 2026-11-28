@@ -4,7 +4,7 @@
 
   The single Material renderer of AppDialogPresenter's List<OptionCategory>, used for every
   long-press context menu / player option picker (ARCHITECTURE.md section 4). The activity
-  theme is now translucent (Theme.NewTube.Dialog), so this root FrameLayout starts transparent -
+  theme is now translucent (Theme.KodoTube.Dialog), so this root FrameLayout starts transparent -
   the caller (Home / the landscape player) stays visible behind it, which (a) removes the ~1-2s
   black flash before content renders and (b) lets the system keep the caller's orientation
   instead of force-rotating to portrait.
