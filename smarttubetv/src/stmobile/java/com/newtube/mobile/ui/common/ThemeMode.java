@@ -183,7 +183,7 @@ public final class ThemeMode {
      */
     public static void applyPalette(@NonNull Context context) {
         if (wantsPureBlack(context) && !hasPureBlack(context.getTheme())) {
-            context.getTheme().applyStyle(R.style.ThemeOverlay_NewTube_PureBlack, true);
+            context.getTheme().applyStyle(R.style.ThemeOverlay_KodoTube_PureBlack, true);
         }
     }
 
@@ -219,7 +219,7 @@ public final class ThemeMode {
             fresh.applyStyle(style, true);
         }
         if (pureBlack) {
-            fresh.applyStyle(R.style.ThemeOverlay_NewTube_PureBlack, true);
+            fresh.applyStyle(R.style.ThemeOverlay_KodoTube_PureBlack, true);
         }
         return fresh;
     }
