@@ -154,6 +154,7 @@ public class MobileBrowseActivity extends MobileActivity
     private boolean mGridHiddenForSkeleton;
     private GridLayoutManager mLayoutManager;
     private VideoCardAdapter mAdapter;
+    private InlineFeedPreviewController mPreviewController;
     private BottomNavigationView mBottomNav;
     // "You" tab panel (account header + grouped section rows + Settings row; replaces the drawer).
     private View mYouPanel;
@@ -802,6 +803,8 @@ public class MobileBrowseActivity extends MobileActivity
 
         mContentGrid.setLayoutManager(mLayoutManager);
         mContentGrid.setAdapter(mAdapter);
+        mPreviewController = new InlineFeedPreviewController(this, mContentGrid, mAdapter);
+        mContentGrid.addOnScrollListener(mPreviewController);
         // SCROLL-JANK FIX: the grid's own bounds never depend on item content (cards size themselves
         // to the fixed column width), so skip the full requestLayout on every adapter change; and keep
         // more offscreen holders around (default 2) so a fling-back rebinds/redecodes far fewer cards.
@@ -1933,6 +1936,7 @@ public class MobileBrowseActivity extends MobileActivity
 
     @Override
     protected void onPause() {
+        if (mPreviewController != null) mPreviewController.stopPreview();
         super.onPause();
 
         if (mPresenter != null) {
@@ -1981,6 +1985,7 @@ public class MobileBrowseActivity extends MobileActivity
 
     @Override
     protected void onDestroy() {
+        if (mPreviewController != null) mPreviewController.release();
         unwatchMiniScreenOn(); // the shared player outlives this Activity
         mNavHandler.removeCallbacks(mNavRebuild);
         mNavHandler.removeCallbacks(mRunwayCheck);
