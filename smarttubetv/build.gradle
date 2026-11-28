@@ -191,8 +191,8 @@ android {
             enable = true
             reset()
             // Note, Android could soon start warning users when they run 32-bit apps
-            //include "**/*.dex"
-            include "**/*.dex"
+            //include 'x86', 'x86_64', 'armeabi-v7a', 'arm64-v8a' //select ABIs to build APKs for
+            include 'armeabi-v7a', 'arm64-v8a', 'x86' // v7a main build, x86 for WSL, v8a for Pixel Tablet (no 32 bit support)
             universalApk = true //generate an additional APK that contains all the ABIs
         }
     }
@@ -348,7 +348,7 @@ def registerEmbeddedArtProfile(variant) {
     def task = tasks.register("generate${cap}EmbeddedArtProfile", EmbeddedArtProfileTask) {
         dependsOn("mergeDex${cap}", "merge${cap}ArtProfile")
         dexFiles.from(layout.buildDirectory.dir("intermediates/dex/${variant.name}/mergeDex${cap}").map {
-            it.asFileTree.matching { include "**/*.dex"
+            it.asFileTree.matching { include 'classes*.dex' }
         })
         humanReadableProfile.from(layout.buildDirectory.file(
                 "intermediates/merged_art_profile/${variant.name}/merge${cap}ArtProfile/baseline-prof.txt"))
@@ -468,7 +468,7 @@ dependencies {
 def sabrProofProtoRoot = file('src/androidTest/proto')
 def sabrProofGeneratedJava = layout.buildDirectory.dir('generated/sabrProof/java')
 def generateSabrProofProto = tasks.register('generateSabrProofProto', Exec) {
-    inputs.files(fileTree(sabrProofProtoRoot) { include "**/*.dex"
+    inputs.files(fileTree(sabrProofProtoRoot) { include '**/*.proto' })
     inputs.files(configurations.sabrProofProtoc)
     outputs.dir(sabrProofGeneratedJava)
     doFirst {
@@ -480,7 +480,7 @@ def generateSabrProofProto = tasks.register('generateSabrProofProto', Exec) {
         destination.mkdirs()
         commandLine([compiler.absolutePath, '--proto_path=' + sabrProofProtoRoot.absolutePath,
                      '--java_out=lite:' + destination.absolutePath]
-                + fileTree(sabrProofProtoRoot).matching { include "**/*.dex"
+                + fileTree(sabrProofProtoRoot).matching { include '**/*.proto' }.files
                     .sort { it.path }.collect { it.absolutePath })
     }
 }
